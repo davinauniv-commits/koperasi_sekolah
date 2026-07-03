@@ -1,0 +1,38 @@
+.login-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #102b62);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-box {
+    width: 900px;
+    min-height: 480px;
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+    display: flex;
+}
+
+.login-left {
+    width: 45%;
+    background: #213b9a;
+    color: white;
+    padding: 50px 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.login-right {
+    width: 55%;
+    padding: 50px;
+}
+
+.card-menu {
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
