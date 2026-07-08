@@ -1,7 +1,9 @@
+<link rel="stylesheet" href="../assets/css/sidebar.css?v=12999">
+
 <aside class="sidebar">
     <div>
         <div class="brand">
-            <div class="logo-box">LOGO</div>
+            <img src="../assets/img/logo/logo.png" alt="Logo">
             <h2>KOPERASI<br>SEKOLAH</h2>
         </div>
 
@@ -11,7 +13,7 @@
                 <span>Kasir</span>
             </a>
 
-            <a href="../transaksi/penjualan.php" class="<?= ($menu == 'transaksi') ? 'active' : '' ?>">
+           <a href="../transaksi/transaksi.php" class="<?= ($menu == 'transaksi') ? 'active' : '' ?>">
                 <i class="bi bi-receipt"></i>
                 <span>Transaksi</span>
             </a>
@@ -26,20 +28,26 @@
                 <span>Siswa</span>
             </a>
 
+            <a href="../master/petugas.php" class="<?= ($menu == 'petugas') ? 'active' : '' ?>">
+                <i class="bi bi-person-badge"></i>
+                <span>Petugas</span>
+            </a>
+
             <a href="../transaksi/pembayaran.php" class="<?= ($menu == 'pembayaran') ? 'active' : '' ?>">
                 <i class="bi bi-credit-card"></i>
                 <span>Pembayaran</span>
             </a>
 
-            <a href="../laporan/laporan_penjualan.php" class="<?= ($menu == 'penjualan') ? 'active' : '' ?>">
-                <i class="bi bi-bar-chart"></i>
+            <a href="../transaksi/penjualan.php" class="<?= ($menu == 'penjualan') ? 'active' : '' ?>">
+                <i class="bi bi-graph-up"></i>
                 <span>Penjualan</span>
             </a>
+
+             <a href="../auth/logout.php" class="<?= ($menu == 'logout') ? 'active' : '' ?>">
+                <i class="bi bi-box-arrow-right"></i>
+                <span>Logout</span>
+            </a>
+
         </nav>
     </div>
-
-    <a href="../auth/logout.php" class="logout">
-        <i class="bi bi-box-arrow-right"></i>
-        <span>Logout</span>
-    </a>
 </aside>

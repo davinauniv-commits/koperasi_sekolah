@@ -1,4 +1,86 @@
-body {
-    background: #f4f6f9;
-    font-family: Arial, sans-serif;
+*{
+    box-sizing:border-box;
+}
+
+html, body{
+    margin:0;
+    padding:0;
+    font-family:'Segoe UI', Arial, sans-serif;
+    background:#f5f8ff;
+    color:#071f42;
+}
+
+.app{
+    display:block;
+    min-height:100vh;
+}
+
+.main-content{
+    margin-left:300px;
+    width:calc(100% - 300px);
+    min-height:100vh;
+    background:#f5f8ff;
+    overflow-x:hidden;
+}
+
+.topbar{
+    height:95px;
+    background:#fff;
+    border-bottom:1.5px solid #dbe3f0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 32px;
+}
+
+.topbar h1{
+    font-size:30px;
+    font-weight:800;
+    margin:0;
+    color:#111827;
+}
+
+.topbar p{
+    margin:4px 0 0;
+    font-size:16px;
+    color:#6b7280;
+}
+
+.top-info{
+    display:flex;
+    border:1.5px solid #dbe3f0;
+    border-radius:14px;
+    overflow:hidden;
+    background:#fff;
+}
+
+.top-info div{
+    width:150px;
+    height:52px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-right:1.5px solid #dbe3f0;
+    font-size:14px;
+    font-weight:600;
+}
+
+.top-info div:last-child{
+    border-right:none;
+}
+
+button,
+a,
+.btn,
+.btn-search,
+.btn-add,
+.btn-edit,
+.btn-tambah,
+.btn-checkout,
+.btn-save,
+.btn-download,
+.btn-delete,
+.category-select,
+.menu a{
+    cursor:pointer;
 }

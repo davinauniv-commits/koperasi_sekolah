@@ -1,11 +1,312 @@
-<?php require_once '../config/auth.php'; require_once '../config/koneksi.php'; require_once '../config/functions.php';
-$pesan='';
-if(isset($_POST['bayar'])){
- $id_jual=$_POST['id_jual']; $metode=$_POST['metode_bayar']; $nominal=(float)$_POST['nominal_bayar']; $jual=mysqli_fetch_assoc(mysqli_query($conn,"SELECT * FROM jual WHERE id_jual='$id_jual'"));
- if($nominal < $jual['grand_total']) $pesan='Nominal pembayaran kurang. Silakan sesuaikan nominal.';
- else { $id_bayar=next_id($conn,'bayar','id_bayar','Y'); $kembali=$nominal-$jual['grand_total']; mysqli_query($conn,"INSERT INTO bayar VALUES('$id_bayar','$id_jual','$metode',$nominal,$kembali,'Selesai',NOW())"); mysqli_query($conn,"UPDATE detail_jual SET id_bayar='$id_bayar' WHERE id_jual='$id_jual'"); header("Location: struk.php?id_jual=$id_jual"); exit; }
+<?php
+error_reporting(E_ALL);
+ini_set('display_errors',1);
+
+require_once '../config/auth.php';
+require_once '../config/koneksi.php';
+
+/* ===========================
+   FUNCTION WHERE
+=========================== */
+
+function buatWhere($conn){
+    $dari   = $_GET['dari'] ?? '';
+    $sampai = $_GET['sampai'] ?? '';
+    $cari   = $_GET['cari'] ?? '';
+
+    $where = "WHERE 1=1";
+
+    if($dari != ''){
+        $dari = mysqli_real_escape_string($conn, $dari);
+        $where .= " AND jual.tanggal_jual >= '$dari'";
+    }
+
+    if($sampai != ''){
+        $sampai = mysqli_real_escape_string($conn, $sampai);
+        $where .= " AND jual.tanggal_jual <= '$sampai'";
+    }
+
+    if($cari != ''){
+        $cari = mysqli_real_escape_string($conn, $cari);
+
+        $where .= " AND (
+            bayar.id_bayar LIKE '%$cari%' OR
+            jual.id_jual LIKE '%$cari%' OR
+            siswa.nama_siswa LIKE '%$cari%' OR
+            bayar.status_bayar LIKE '%$cari%' OR
+            jual.grand_total LIKE '%$cari%' OR
+            DATE_FORMAT(jual.tanggal_jual,'%d/%m/%Y') LIKE '%$cari%'
+        )";
+    }
+
+
+    return $where;
 }
-$id_jual=$_GET['id_jual'] ?? ''; include '../includes/header.php'; ?>
-<h3>6. Pembayaran</h3><?php if($pesan): ?><div class="alert alert-danger"><?=e($pesan)?></div><?php endif; ?>
-<div class="card p-3 mb-3"><form method="get" class="row g-2"><div class="col-md-10"><select class="form-select" name="id_jual" required><option value="">Pilih transaksi belum dibayar</option><?php $q=mysqli_query($conn,"SELECT j.*,s.nama_siswa FROM jual j LEFT JOIN siswa s ON j.id_siswa=s.id_siswa LEFT JOIN bayar b ON j.id_jual=b.id_jual WHERE b.id_bayar IS NULL ORDER BY j.id_jual DESC"); while($r=mysqli_fetch_assoc($q)): ?><option value="<?=e($r['id_jual'])?>" <?= $id_jual==$r['id_jual']?'selected':'' ?>><?=e($r['id_jual'])?> - <?=e($r['nama_siswa'])?> - <?=rupiah($r['grand_total'])?></option><?php endwhile;?></select></div><div class="col-md-2"><button class="btn btn-secondary w-100">Pilih</button></div></form></div>
-<?php if($id_jual): $j=mysqli_fetch_assoc(mysqli_query($conn,"SELECT j.*,s.nama_siswa FROM jual j LEFT JOIN siswa s ON j.id_siswa=s.id_siswa WHERE j.id_jual='$id_jual'")); if($j): ?><div class="card p-3"><h5>Detail Pembayaran</h5><p><b>ID:</b> <?=e($j['id_jual'])?> | <b>Siswa:</b> <?=e($j['nama_siswa'])?> | <b>Total:</b> <?=rupiah($j['grand_total'])?></p><form method="post"><input type="hidden" name="id_jual" value="<?=e($id_jual)?>"><label>Metode Bayar</label><select class="form-select mb-3" name="metode_bayar" required><option>QRIS</option><option>Tunai</option></select><label>Nominal Pembayaran</label><input class="form-control mb-3" type="number" name="nominal_bayar" value="<?=e($j['grand_total'])?>" required><button class="btn btn-success" name="bayar">Konfirmasi Pembayaran</button></form></div><?php endif; endif; ?><?php include '../includes/footer.php'; ?>
+
+/* ===========================
+   EXPORT EXCEL
+=========================== */
+
+if(isset($_GET['export'])){
+
+    $where = buatWhere($conn);
+
+    $export = mysqli_query($conn,"
+        SELECT
+            bayar.id_bayar,
+            bayar.id_jual,
+            bayar.status_bayar,
+            jual.tanggal_jual,
+            jual.grand_total,
+            siswa.nama_siswa
+        FROM bayar
+        LEFT JOIN jual ON bayar.id_jual = jual.id_jual
+        LEFT JOIN siswa ON jual.id_siswa = siswa.id_siswa
+        $where
+        ORDER BY bayar.id_bayar DESC
+    ");
+
+    header("Content-Type: application/vnd.ms-excel");
+    header("Content-Disposition: attachment; filename=Laporan_Pembayaran_".date('dmY').".xls");
+
+    echo "
+    <h2>Laporan Pembayaran Koperasi Sekolah</h2>
+    <table border='1'>
+        <tr>
+            <th>No</th>
+            <th>ID Bayar</th>
+            <th>ID Jual</th>
+            <th>Tanggal</th>
+            <th>Nama Pembeli</th>
+            <th>Total Belanja</th>
+            <th>Status</th>
+        </tr>";
+
+    $no = 1;
+
+    while($row = mysqli_fetch_assoc($export)){
+        echo "
+        <tr>
+            <td>".$no++."</td>
+            <td>".$row['id_bayar']."</td>
+            <td>".$row['id_jual']."</td>
+            <td>".date('d/m/Y',strtotime($row['tanggal_jual']))."</td>
+            <td>".$row['nama_siswa']."</td>
+            <td>".$row['grand_total']."</td>
+            <td>".$row['status_bayar']."</td>
+        </tr>";
+    }
+
+    echo "</table>";
+    exit;
+}
+
+$menu = "pembayaran";
+
+$dari   = $_GET['dari'] ?? '';
+$sampai = $_GET['sampai'] ?? '';
+$cari   = $_GET['cari'] ?? '';
+
+$where = buatWhere($conn);
+
+/* ===========================
+   DATA PEMBAYARAN
+=========================== */
+
+$pembayaran = mysqli_query($conn,"
+    SELECT 
+        bayar.id_bayar,
+        bayar.id_jual,
+        bayar.status_bayar,
+        jual.tanggal_jual,
+        jual.grand_total,
+        siswa.nama_siswa
+    FROM bayar
+    LEFT JOIN jual ON bayar.id_jual = jual.id_jual
+    LEFT JOIN siswa ON jual.id_siswa = siswa.id_siswa
+    $where
+    ORDER BY bayar.id_bayar DESC
+");
+
+/* ===========================
+   TOTAL BERDASARKAN FILTER
+=========================== */
+
+$total = mysqli_fetch_assoc(mysqli_query($conn,"
+    SELECT COALESCE(SUM(jual.grand_total),0) AS total
+    FROM bayar
+    LEFT JOIN jual ON bayar.id_jual = jual.id_jual
+    LEFT JOIN siswa ON jual.id_siswa = siswa.id_siswa
+    $where
+"))['total'];
+
+/* ===========================
+   TOTAL HARIAN & BULANAN
+=========================== */
+
+$hari_ini  = date('Y-m-d');
+$bulan_ini = date('Y-m');
+
+$total_harian = mysqli_fetch_assoc(mysqli_query($conn,"
+    SELECT COALESCE(SUM(jual.grand_total),0) AS total
+    FROM bayar
+    LEFT JOIN jual ON bayar.id_jual = jual.id_jual
+    WHERE jual.tanggal_jual = '$hari_ini'
+"))['total'];
+
+$total_bulanan = mysqli_fetch_assoc(mysqli_query($conn,"
+    SELECT COALESCE(SUM(jual.grand_total),0) AS total
+    FROM bayar
+    LEFT JOIN jual ON bayar.id_jual = jual.id_jual
+    WHERE DATE_FORMAT(jual.tanggal_jual, '%Y-%m') = '$bulan_ini'
+"))['total'];
+
+$bulan = [
+    1=>"Januari","Februari","Maret","April","Mei","Juni",
+    "Juli","Agustus","September","Oktober","November","Desember"
+];
+
+$nama_bulan = $bulan[date('n')].' '.date('Y');
+?>
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Pembayaran - Koperasi Sekolah</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="../assets/css/global.css?v=2000">
+    <link rel="stylesheet" href="../assets/css/sidebar.css?v=2000">
+    <link rel="stylesheet" href="../assets/css/pembayaran.css?v=2700">
+</head>
+
+<body>
+
+<div class="app">
+
+<?php include '../includes/sidebar.php'; ?>
+
+<main class="main-content">
+
+<header class="topbar">
+    <div>
+        <h1>Pembayaran</h1>
+        <p>Laporan Pembayaran</p>
+    </div>
+
+    <div class="top-info">
+        <div><?= $_SESSION['nama']; ?></div>
+        <div><?= date('d/m/Y'); ?></div>
+    </div>
+</header>
+
+<form method="GET" class="filter-area">
+
+    <input type="date" name="dari" class="filter-input" value="<?= $dari; ?>">
+
+    <input type="date" name="sampai" class="filter-input" value="<?= $sampai; ?>">
+
+    <button type="submit" class="btn-filter">
+        <i class="bi bi-funnel"></i>
+        Cari Tanggal
+    </button>
+
+    <div class="search-box">
+        <input
+            type="text"
+            name="cari"
+            placeholder="Cari pembayaran..."
+            value="<?= htmlspecialchars($cari); ?>">
+
+        <button type="submit" class="search-btn">
+            <i class="bi bi-search"></i>
+        </button>
+    </div>
+
+</form>
+
+<section class="summary-card">
+
+    <div class="card-info">
+        <p>Total Pembayaran</p>
+        <h3>Rp <?= number_format($total,0,',','.'); ?></h3>
+    </div>
+
+    <div class="card-info">
+        <p>Pembayaran Harian</p>
+        <h3>Rp <?= number_format($total_harian,0,',','.'); ?></h3>
+    </div>
+
+    <div class="card-info">
+        <p>Pembayaran <?= $nama_bulan; ?></p>
+        <h3>Rp <?= number_format($total_bulanan,0,',','.'); ?></h3>
+    </div>
+
+</section>
+
+<section class="table-wrap">
+
+    <table class="table-pembayaran">
+        <thead>
+            <tr>
+                <th>No.</th>
+                <th>ID Bayar</th>
+                <th>ID Jual</th>
+                <th>Tanggal</th>
+                <th>Nama Pembeli</th>
+                <th>Total Belanja</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <?php
+            $no = 1;
+
+            if(mysqli_num_rows($pembayaran) == 0){
+                echo "<tr><td colspan='7' class='text-center py-4'>Belum ada data pembayaran</td></tr>";
+            }
+
+            while($p = mysqli_fetch_assoc($pembayaran)){
+            ?>
+                <tr>
+                    <td><?= $no++; ?>.</td>
+                    <td><?= $p['id_bayar']; ?></td>
+                    <td><?= $p['id_jual']; ?></td>
+                    <td><?= date('d/m/Y', strtotime($p['tanggal_jual'])); ?></td>
+                    <td><?= $p['nama_siswa'] ?? '-'; ?></td>
+                    <td>Rp <?= number_format($p['grand_total'],0,',','.'); ?></td>
+                    <td>
+                        <span class="<?= ($p['status_bayar'] == 'Selesai' || $p['status_bayar'] == 'Lunas') ? 'status-lunas' : 'status-belum'; ?>">
+                            <?= $p['status_bayar']; ?>
+                        </span>
+                    </td>
+                </tr>
+            <?php } ?>
+        </tbody>
+    </table>
+
+</section>
+
+<div class="download-area">
+
+    <a
+        href="pembayaran.php?export=1&dari=<?= $dari; ?>&sampai=<?= $sampai; ?>&cari=<?= urlencode($cari); ?>"
+        class="btn-download">
+
+        <i class="bi bi-download"></i>
+        Unduh Laporan Pembayaran
+
+    </a>
+
+</div>
+
+</main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,335 @@
+/* =========================
+   FILTER SISWA
+========================= */
+
+.filter-area{
+    display:flex;
+    align-items:center;
+    gap:18px;
+
+    padding:26px 32px 18px;
+    margin:0;
+}
+
+.search-box{
+    position:relative;
+    width:360px;
+    height:52px;
+}
+
+.search-box input{
+    width:100%;
+    height:100%;
+
+    border:1px solid #d8e2ef;
+    border-radius:14px;
+
+    padding:0 52px 0 18px;
+
+    font-size:16px;
+    background:#fff;
+}
+
+.search-box i{
+    position:absolute;
+    right:18px;
+    top:50%;
+    transform:translateY(-50%);
+
+    font-size:24px;
+    color:#0d6efd;
+    cursor: pointer;
+}
+
+.search-btn{
+    position:absolute;
+    right:12px;
+    top:50%;
+    transform:translateY(-50%);
+
+    width:36px;
+    height:36px;
+
+    border:none;
+    background:transparent;
+
+    color:#0d6efd;
+    font-size:22px;
+
+    cursor:pointer;
+}
+
+.category-wrap{
+    position:relative;
+    width:260px;
+    height:52px;
+}
+
+.category-select{
+    width:100%;
+    height:100%;
+
+    border:1px solid #d8e2ef;
+    border-radius:14px;
+
+    padding:0 45px 0 18px;
+
+    font-size:16px;
+    font-weight:700;
+
+    appearance:none;
+    background:#fff;
+}
+
+.category-wrap i{
+    position:absolute;
+    right:18px;
+    top:50%;
+    transform:translateY(-50%);
+
+    color:#0d6efd;
+    pointer-events:none;
+}
+
+.btn-tambah{
+    width:230px;
+    height:52px;
+
+    border:none;
+    border-radius:14px;
+
+    background:#0d6efd;
+    color:#fff;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+
+    font-size:18px;
+    font-weight:800;
+
+    cursor:pointer;
+}
+
+.btn-tambah:hover{
+    background:#0b5ed7;
+    color:#fff;
+}
+
+/* =========================
+   TABLE SISWA
+========================= */
+
+.table-wrap{
+    padding:18px 32px 36px;
+}
+
+.table-siswa{
+    width:100%;
+    border-collapse:separate;
+    border-spacing:0;
+
+    border:1px solid #d8e2ef;
+    border-radius:18px;
+    overflow:hidden;
+
+    background:#fff;
+    box-shadow:0 5px 15px rgba(0,0,0,.05);
+}
+
+.table-siswa th,
+.table-siswa td{
+    border-bottom:1px solid #d8e2ef;
+
+    padding:18px 20px;
+    font-size:16px;
+    vertical-align:middle;
+
+    color:#111827;
+}
+
+.table-siswa th{
+    background:#f8fbff;
+    color:#0d6efd;
+
+    font-weight:800;
+    text-align:left;
+}
+
+.table-siswa tr:last-child td{
+    border-bottom:none;
+}
+
+.table-siswa tbody tr:hover{
+    background:#f5f9ff;
+}
+
+.table-siswa td:nth-child(3){
+    font-weight:400;
+}
+
+/* kolom */
+.table-siswa th:nth-child(1),
+.table-siswa td:nth-child(1){
+    width:90px;
+}
+
+.table-siswa th:nth-child(2),
+.table-siswa td:nth-child(2){
+    width:170px;
+}
+
+.table-siswa th:nth-child(4),
+.table-siswa td:nth-child(4){
+    width:160px;
+    text-align:center;
+}
+
+.table-siswa th:nth-child(5),
+.table-siswa td:nth-child(5){
+    width:160px;
+    text-align:center;
+}
+
+/* =========================
+   BUTTON AKSI
+========================= */
+
+.btn-icon{
+    width:38px;
+    height:38px;
+
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+
+    border:none;
+    border-radius:10px;
+
+    background:#eef5ff;
+    color:#0d6efd;
+
+    font-size:20px;
+    margin:0 4px;
+
+    cursor:pointer;
+    transition:.2s;
+}
+
+.btn-icon:hover{
+    background:#0d6efd;
+    color:#fff;
+}
+
+.btn-icon i{
+    color:inherit;
+}
+
+/* =========================
+   MODAL
+========================= */
+
+.modal-content{
+    border:none;
+    border-radius:16px;
+    overflow:hidden;
+}
+
+.modal-header{
+    border-bottom:1px solid #d8e2ef;
+    padding:18px 22px;
+}
+
+.modal-title{
+    font-size:22px;
+    font-weight:800;
+}
+
+.modal-body{
+    padding:22px;
+}
+
+.modal-body label{
+    font-size:15px;
+    font-weight:600;
+    margin-bottom:6px;
+}
+
+.modal-body .form-control,
+.modal-body .form-select{
+    height:44px;
+    border:1px solid #d8e2ef;
+    border-radius:10px;
+    font-size:15px;
+}
+
+.modal-footer{
+    border-top:1px solid #d8e2ef;
+    padding:18px 22px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:900px){
+    .filter-area{
+        flex-wrap:wrap;
+    }
+
+    .search-box,
+    .category-wrap,
+    .btn-tambah{
+        width:100%;
+    }
+
+    .table-wrap{
+        overflow-x:auto;
+    }
+
+    .table-siswa{
+        min-width:850px;
+    }
+}
+
+/* =========================
+   AKSI EDIT
+========================= */
+.aksi{
+    text-align:center;
+}
+
+.btn-edit{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+
+    height:38px;
+    padding:0 16px;
+
+    background:#0d6efd;
+    color:#fff !important;
+
+    border:none;
+    border-radius:10px;
+
+    font-size:14px;
+    font-weight:700;
+    text-decoration:none;
+}
+
+.btn-edit i{
+    color:#fff !important;
+}
+
+.btn-edit:hover{
+    background:#0b5ed7;
+    color:#fff !important;
+}
+
+.sidebar .brand img{
+    width:95px !important;
+    height:95px !important;
+}

@@ -1,0 +1,448 @@
+/* =========================
+   LAYOUT
+========================= */
+
+.app{
+    display:flex;
+    min-height:100vh;
+}
+
+.main-content{
+    flex:1;
+    background:#f5f8ff;
+    overflow-x:hidden;
+}
+
+/* =========================
+   TOPBAR
+========================= */
+
+.topbar{
+    height:95px;
+    background:#fff;
+    border-bottom:1px solid #dbe3f0;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:0 32px;
+}
+
+.topbar h1{
+    margin:0;
+    font-size:30px;
+    font-weight:800;
+    color:#111827;
+}
+
+.topbar p{
+    margin:0;
+    font-size:17px;
+    color:#6b7280;
+}
+
+.top-info{
+    display:flex;
+    overflow:hidden;
+
+    border:1px solid #dbe3f0;
+    border-radius:16px;
+
+    background:#fff;
+}
+
+.top-info div{
+    width:165px;
+    height:58px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:16px;
+    font-weight:600;
+
+    border-right:1px solid #dbe3f0;
+}
+
+.top-info div:last-child{
+    border-right:none;
+}
+
+/* =========================
+   FILTER
+========================= */
+
+.filter-area{
+
+    display:flex;
+    align-items:center;
+    gap:18px;
+
+    padding:26px 32px 18px;
+}
+
+.filter-input{
+
+    width:150px;
+    height:50px;
+
+    border:1px solid #dbe3f0;
+    border-radius:14px;
+
+    padding:0 14px;
+
+    background:#fff;
+
+    font-size:15px;
+}
+
+.search-box{
+
+    width:320px;
+    height:50px;
+
+    position:relative;
+}
+
+.search-box input{
+
+    width:100%;
+    height:100%;
+
+    border:1px solid #dbe3f0;
+    border-radius:14px;
+
+    padding:0 52px 0 18px;
+
+    background:#fff;
+
+    font-size:16px;
+}
+
+.search-box i{
+
+    position:absolute;
+    right:18px;
+    top:50%;
+
+    transform:translateY(-50%);
+
+    font-size:24px;
+    color:#0d6efd;
+}
+
+/* =========================
+   SUMMARY
+========================= */
+
+.summary-card{
+
+    padding:0 32px 22px;
+}
+
+.card-info{
+
+    width:340px;
+
+    background:#fff;
+
+    border:1px solid #dbe3f0;
+    border-radius:18px;
+
+    padding:22px;
+
+    box-shadow:0 5px 16px rgba(0,0,0,.05);
+}
+
+.card-info p{
+
+    margin:0;
+    color:#6b7280;
+    font-size:16px;
+}
+
+.card-info h3{
+
+    margin-top:8px;
+
+    font-size:38px;
+    font-weight:800;
+
+    color:#0d6efd;
+}
+
+/* =========================
+   TABLE
+========================= */
+
+.table-wrap{
+
+    padding:0 32px;
+}
+
+.table-pembayaran{
+
+    width:100%;
+
+    border-collapse:separate;
+    border-spacing:0;
+
+    background:#fff;
+
+    border:1px solid #dbe3f0;
+    border-radius:18px;
+
+    overflow:hidden;
+
+    box-shadow:0 5px 18px rgba(0,0,0,.05);
+}
+
+.table-pembayaran thead{
+
+    background:#f8fbff;
+}
+
+.table-pembayaran th{
+
+    padding:18px;
+
+    font-size:16px;
+    font-weight:700;
+
+    color:#1e3a8a;
+
+    border-bottom:1px solid #dbe3f0;
+}
+
+.table-pembayaran td{
+
+    padding:16px 18px;
+
+    font-size:15px;
+    color:#374151;
+
+    border-bottom:1px solid #eef2f7;
+}
+
+.table-pembayaran tr:last-child td{
+
+    border-bottom:none;
+}
+
+.table-pembayaran tbody tr:hover{
+
+    background:#f9fbff;
+}
+
+/* =========================
+   STATUS
+========================= */
+
+.status-lunas{
+
+    display:inline-block;
+
+    padding:6px 14px;
+
+    border-radius:20px;
+
+    background:#dcfce7;
+
+    color:#15803d;
+
+    font-size:13px;
+    font-weight:700;
+}
+
+.status-belum{
+
+    display:inline-block;
+
+    padding:6px 14px;
+
+    border-radius:20px;
+
+    background:#fee2e2;
+
+    color:#dc2626;
+
+    font-size:13px;
+    font-weight:700;
+}
+
+/* =========================
+   DOWNLOAD
+========================= */
+
+.download-area{
+
+    padding:28px 32px 40px;
+
+    display:flex;
+    justify-content:flex-end;
+}
+
+.btn-download{
+
+    height:52px;
+
+    padding:0 26px;
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    background:#0d6efd;
+    color:#fff;
+
+    border:none;
+    border-radius:14px;
+
+    font-size:17px;
+    font-weight:700;
+
+    text-decoration:none;
+
+    transition:.25s;
+}
+
+.btn-download:hover{
+
+    background:#0b5ed7;
+    color:#fff;
+}
+
+/* =========================
+   CURSOR
+========================= */
+
+button,
+.btn-download,
+input[type="date"],
+input[type="submit"],
+input[type="button"],
+input[type="calendar"],
+a{
+    cursor:pointer;
+}
+
+/* =========================
+   INFORMASI
+========================= */
+
+.top-info div{
+    font-size:14px !important;
+    font-weight:500 !important;
+}
+
+.filter-area{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    padding:26px 32px 18px;
+}
+
+.filter-input{
+    width:170px;
+    height:50px;
+    border:1px solid #dbe3f0;
+    border-radius:14px;
+    padding:0 14px;
+    background:#fff;
+    font-size:15px;
+}
+
+.btn-filter{
+    height:50px;
+    padding:0 22px;
+    border:none;
+    border-radius:14px;
+    background:#0d6efd;
+    color:#fff;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.btn-filter:hover{
+    background:#0b5ed7;
+}
+
+.search-box{
+    position:relative;
+    width:330px;
+    height:50px;
+}
+
+.search-box input{
+    width:100%;
+    height:100%;
+    border:1px solid #dbe3f0;
+    border-radius:14px;
+    padding:0 52px 0 18px;
+    font-size:16px;
+    background:#fff;
+}
+
+.search-form{
+    display:flex;
+    align-items:center;
+}
+
+.search-btn{
+    border:none;
+    background:none;
+    position:absolute;
+    right:16px;
+    top:50%;
+    transform:translateY(-50%);
+    cursor:pointer;
+}
+
+.search-btn i{
+    font-size:24px;
+    color:#0d6efd;
+}
+
+.btn-filter{
+    height:48px;
+    padding:0 24px;
+    border:none;
+    border-radius:14px;
+    background:#0d6efd;
+    color:#fff;
+    font-weight:700;
+}
+
+.btn-filter:hover{
+    background:#0b5ed7;
+}
+
+.summary-card{
+    display:flex;
+    gap:20px;
+    padding:0 40px 25px;
+}
+
+.card-info{
+    flex:1;
+    border:1px solid #dbe3f0;
+    border-radius:18px;
+    padding:20px;
+    background:#fff;
+    box-shadow:0 6px 18px rgba(0,0,0,.05);
+}
+
+.card-info small{
+    color:#6b7280;
+    font-size:15px;
+}
+
+.card-info h3{
+    margin-top:10px;
+    color:#0d6efd;
+    font-size:34px;
+    font-weight:800;
+}

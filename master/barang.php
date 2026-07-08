@@ -149,9 +149,9 @@ $barang = mysqli_query($conn, "
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
-    <link rel="stylesheet" href="../assets/css/global.css">
-    <link rel="stylesheet" href="../assets/css/sidebar.css">
-    <link rel="stylesheet" href="../assets/css/barang.css">
+    <link rel="stylesheet" href="../assets/css/global.css?v=13000">
+    <link rel="stylesheet" href="../assets/css/sidebar.css?v=13000">
+    <link rel="stylesheet" href="../assets/css/barang.css?v=30000">
 </head>
 
 <body>
@@ -186,7 +186,7 @@ $barang = mysqli_query($conn, "
                     <option value="">Semua Kategori</option>
 
                     <?php
-                    $kategori_filter = mysqli_query($conn, "SELECT * FROM kategori_barang");
+                    $kategori_filter = mysqli_query($conn, "SELECT * FROM kategori_barang ORDER BY nama_kategori ASC");
                     while ($kf = mysqli_fetch_assoc($kategori_filter)) {
                     ?>
                         <option value="<?= $kf['id_kategori']; ?>"
@@ -197,6 +197,11 @@ $barang = mysqli_query($conn, "
                 </select>
                 <i class="bi bi-caret-down-fill"></i>
             </div>
+
+<button type="button" class="btn-kategori" data-bs-toggle="modal" data-bs-target="#modalKategori">
+    <i class="bi bi-tags"></i>
+    Kategori
+</button>
 
             <button type="button" class="btn-tambah" data-bs-toggle="modal" data-bs-target="#modalBarang">
                 <i class="bi bi-plus-lg"></i>
@@ -383,9 +388,9 @@ $barang = mysqli_query($conn, "
                     <div id="boxKategoriTambah" class="d-none mb-3">
 
                         <div class="d-flex gap-2 mb-3">
-                            <input type="text" id="namaKategoriBaru" class="form-control" placeholder="Nama kategori baru">
+                            <input type="text" id="namaKategoriBaruBarang" class="form-control" placeholder="Nama kategori baru">
 
-                            <button type="button" class="btn btn-primary" onclick="tambahKategori()">
+                            <button type="button" class="btn btn-primary" onclick="tambahKategori('barang')">
                                 Simpan
                             </button>
                         </div>
@@ -434,14 +439,66 @@ $barang = mysqli_query($conn, "
     </div>
 </div>
 
+<!-- MODAL KELOLA KATEGORI -->
+<div class="modal fade" id="modalKategori" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Kelola Kategori Barang</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <div class="d-flex gap-2 mb-3">
+                    <input type="text" id="namaKategoriBaruModal" class="form-control" placeholder="Masukkan kategori baru">
+
+                    <button type="button" class="btn btn-primary" onclick="tambahKategori('modal')">
+                        Simpan
+                    </button>
+                </div>
+
+                <div id="listKategoriTambah">
+                    <?php
+                    $kat_list = mysqli_query($conn, "SELECT * FROM kategori_barang ORDER BY nama_kategori ASC");
+                    while ($kl = mysqli_fetch_assoc($kat_list)) {
+                    ?>
+                        <div id="kategoriItem<?= $kl['id_kategori']; ?>"
+                            class="d-flex justify-content-between align-items-center border rounded p-2 mb-2">
+
+                            <span><?= $kl['nama_kategori']; ?></span>
+
+                            <button type="button" class="btn btn-danger btn-sm"
+                                onclick="hapusKategori(<?= $kl['id_kategori']; ?>)">
+                                Hapus
+                            </button>
+
+                        </div>
+                    <?php } ?>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 <script>
-function tambahKategori() {
-    let input = document.getElementById('namaKategoriBaru');
-    let nama = input.value;
+function tambahKategori(sumber) {
+    let input;
 
-    if (nama.trim() === '') {
+    if (sumber === 'barang') {
+        input = document.getElementById('namaKategoriBaruBarang');
+    } else {
+        input = document.getElementById('namaKategoriBaruModal');
+    }
+
+    let nama = input.value.trim();
+
+    if (nama === '') {
         alert('Nama kategori tidak boleh kosong');
         return;
     }
@@ -458,29 +515,44 @@ function tambahKategori() {
     .then(data => {
         if (data.status === 'success') {
 
-            let select = document.querySelector('#modalBarang select[name="id_kategori"]');
+            let selectTambah = document.querySelector('#modalBarang select[name="id_kategori"]');
 
-            let option = document.createElement('option');
-            option.value = data.id;
-            option.text = data.nama;
-            option.selected = true;
-            select.appendChild(option);
+            if (selectTambah) {
+                let option = document.createElement('option');
+                option.value = data.id;
+                option.text = data.nama;
+                option.selected = true;
+                selectTambah.appendChild(option);
+            }
+
+            let selectFilter = document.querySelector('.category-select');
+
+            if (selectFilter) {
+                let optionFilter = document.createElement('option');
+                optionFilter.value = data.id;
+                optionFilter.text = data.nama;
+                selectFilter.appendChild(optionFilter);
+            }
 
             let list = document.getElementById('listKategoriTambah');
 
-            let item = document.createElement('div');
-            item.id = 'kategoriItem' + data.id;
-            item.className = 'd-flex justify-content-between align-items-center border rounded p-2 mb-2';
+            if (list) {
+                let item = document.createElement('div');
+                item.id = 'kategoriItem' + data.id;
+                item.className = 'd-flex justify-content-between align-items-center border rounded p-2 mb-2';
 
-            item.innerHTML = `
-                <span>${data.nama}</span>
-                <button type="button" class="btn btn-danger btn-sm" onclick="hapusKategori(${data.id})">
-                    Hapus
-                </button>
-            `;
+                item.innerHTML = `
+                    <span>${data.nama}</span>
+                    <button type="button" class="btn btn-danger btn-sm" onclick="hapusKategori(${data.id})">
+                        Hapus
+                    </button>
+                `;
 
-            list.appendChild(item);
+                list.appendChild(item);
+            }
+
             input.value = '';
+            alert('Kategori berhasil ditambahkan');
         }
     });
 }

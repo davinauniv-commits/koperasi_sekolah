@@ -35,10 +35,9 @@ if (isset($_POST['login'])) {
     <meta charset="UTF-8">
     <title>Login - Koperasi Sekolah</title>
 
-    <link rel="stylesheet" href="../assets/css/global.css">
-    <link rel="stylesheet" href="../assets/css/login.css">
-
-   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/global.css?v=9999">
+    <link rel="stylesheet" href="../assets/css/login.css?v=9999">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet"
     
     href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -48,6 +47,7 @@ if (isset($_POST['login'])) {
 
 <div class="login-box">
     <div class="login-left">
+        <img src="../assets/img/logo/logo.png" class="logo-login">
         <h1 class="fw-bold">Koperasi Sekolah</h1>
         <p>SMA Negeri 45 Jakarta</p>
     </div>
